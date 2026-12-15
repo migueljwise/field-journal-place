@@ -1,6 +1,7 @@
 ---
 title: Fremont Canal Park
 description: A small green strip along the ship canal
+draft: true
 pubDate: 2024-06-13
 city: Seattle
 region: seattle

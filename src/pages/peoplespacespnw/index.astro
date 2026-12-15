@@ -3,9 +3,9 @@ import BaseHead from '../../components/BaseHead.astro';
 import PeopleSpacesHeader from '../../components/PeopleSpacesHeader.astro';
 import Footer from '../../components/Footer.astro';
 import { PEOPLE_SPACES_TITLE, PEOPLE_SPACES_DESCRIPTION } from '../../consts';
-import { getCollection } from 'astro:content';
+import { getSpaces } from '../../published';
 
-const posts = (await getCollection('spaces')).sort(
+const posts = (await getSpaces()).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
@@ -23,6 +23,7 @@ const posts = (await getCollection('spaces')).sort(
         <p>Field notes on public spaces</p>
       </section>
       <section class="posts">
+        {posts.length === 0 && <p class="empty">Field notes coming soon.</p>}
         {posts.map((post) => (
           <a href={`/peoplespacespnw/${post.id}/`} class="post-card">
             <div class="post-meta">
@@ -65,6 +66,10 @@ const posts = (await getCollection('spaces')).sort(
     display: flex;
     flex-direction: column;
     gap: 2rem;
+  }
+  .empty {
+    color: #666;
+    font-size: 0.95rem;
   }
   .post-card {
     text-decoration: none;

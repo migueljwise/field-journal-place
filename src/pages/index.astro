@@ -4,12 +4,15 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { Image } from 'astro:assets';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getArticles } from '../published';
 
 import img1 from '../assets/home-01.jpg';
 import img2 from '../assets/home-02.jpg';
 import img3 from '../assets/home-03.jpg';
 import img4 from '../assets/home-04.jpg';
 import img5 from '../assets/home-05.jpg';
+
+const hasWriting = (await getArticles()).length > 0;
 ---
 
 <!doctype html>
@@ -48,10 +51,12 @@ import img5 from '../assets/home-05.jpg';
           <h2>People Spaces of the PNW</h2>
           <p>Field notes on public spaces in the Pacific Northwest.</p>
         </a>
-        <a href="/writing/" class="project-card">
-          <h2>Writing</h2>
-          <p>Articles and essays.</p>
-        </a>
+        {hasWriting && (
+          <a href="/writing/" class="project-card">
+            <h2>Writing</h2>
+            <p>Articles and essays.</p>
+          </a>
+        )}
       </section>
     </main>
     <Footer />

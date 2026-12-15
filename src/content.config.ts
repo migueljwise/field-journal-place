@@ -8,6 +8,7 @@ const spaces = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
+			draft: z.boolean().default(false),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
@@ -25,6 +26,7 @@ const writing = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		draft: z.boolean().default(false),
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 	}),
