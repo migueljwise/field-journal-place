@@ -1,14 +1,28 @@
 ---
 import { SITE_TITLE } from '../consts';
+
+interface Props {
+  title?: string;
+  titleHref?: string;
+  links?: { href: string; label: string }[];
+}
+
+const {
+  title = SITE_TITLE,
+  titleHref = '/',
+  links = [
+    { href: '/peoplespacespnw/', label: 'People Spaces' },
+    { href: '/writing/', label: 'Writing' },
+    { href: '/about/', label: 'About' },
+  ],
+} = Astro.props;
 ---
 
 <header>
   <nav>
-    <a href="/" class="site-title">{SITE_TITLE}</a>
+    <a href={titleHref} class="site-title">{title}</a>
     <div class="nav-links">
-      <a href="/peoplespacespnw/">People Spaces</a>
-      <a href="/writing/">Writing</a>
-      <a href="/about">About</a>
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </div>
   </nav>
 </header>
@@ -25,6 +39,8 @@ import { SITE_TITLE } from '../consts';
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
   }
   .site-title {
     font-size: 1rem;
@@ -35,7 +51,8 @@ import { SITE_TITLE } from '../consts';
   }
   .nav-links {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
   }
   .nav-links a {
     font-size: 0.85rem;

@@ -25,7 +25,7 @@ const articles = (await getCollection('writing')).sort(
           <p class="empty">No articles yet.</p>
         )}
         {articles.map((article) => (
-          <a href={`/writing/${article.id}`} class="article-card">
+          <a href={`/writing/${article.id}/`} class="article-card">
             <h2>{article.data.title}</h2>
             <p>{article.data.description}</p>
           </a>

@@ -24,7 +24,7 @@ const posts = (await getCollection('spaces')).sort(
       </section>
       <section class="posts">
         {posts.map((post) => (
-          <a href={`/peoplespacespnw/${post.id}`} class="post-card">
+          <a href={`/peoplespacespnw/${post.id}/`} class="post-card">
             <div class="post-meta">
               <span class="post-type">{post.data.type}</span>
               <span class="post-city">{post.data.city}</span>
@@ -105,6 +105,7 @@ const posts = (await getCollection('spaces')).sort(
     margin-bottom: 0.75rem;
   }
   .post-lens {
+    display: inline-block;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;

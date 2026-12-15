@@ -22,24 +22,24 @@ import img5 from '../assets/home-05.jpg';
     <main>
       <section class="intro">
         <h1>Miguel Wise</h1>
-        <p>I like places & landscapes, books & stories</p>
+        <p>{SITE_DESCRIPTION}</p>
       </section>
 
       <div class="image-grid">
         <div class="cell cell-1">
-          <Image src={img1} alt="" />
+          <Image src={img1} alt="Seattle skyline at dusk with the Space Needle and Mount Rainier" width={1024} widths={[400, 700, 1024]} sizes="(max-width: 600px) 50vw, 512px" loading="eager" />
         </div>
         <div class="cell cell-2">
-          <Image src={img2} alt="" />
+          <Image src={img2} alt="Dry grassland and a stone wall below rocky peaks" width={512} widths={[400, 512]} sizes="(max-width: 600px) 50vw, 256px" loading="eager" />
         </div>
         <div class="cell cell-3">
-          <Image src={img3} alt="" />
+          <Image src={img3} alt="Painted garden fresco with fruit trees and birds" width={600} widths={[400, 600]} sizes="(max-width: 600px) 50vw, 256px" />
         </div>
         <div class="cell cell-4">
-          <Image src={img4} alt="" />
+          <Image src={img4} alt="Hillside covered in yellow wildflowers" width={1024} widths={[400, 700, 1024]} sizes="(max-width: 600px) 50vw, 512px" />
         </div>
         <div class="cell cell-5">
-          <Image src={img5} alt="" />
+          <Image src={img5} alt="Stream running through a red rock canyon" width={1536} widths={[480, 800, 1200, 1536]} sizes="(max-width: 768px) 100vw, 768px" />
         </div>
       </div>
 
@@ -117,9 +117,12 @@ import img5 from '../assets/home-05.jpg';
     .cell-1,
     .cell-2,
     .cell-3,
-    .cell-4,
-    .cell-5 {
+    .cell-4 {
       grid-column: auto;
+      grid-row: auto;
+    }
+    .cell-5 {
+      grid-column: 1 / -1;
       grid-row: auto;
     }
   }
